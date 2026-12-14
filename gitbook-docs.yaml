@@ -1,0 +1,39 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+site:
+  title: HuuThien-Writeup Docs
+  structure:
+    - type: space
+      key: space-1
+      title: SQLI
+      path: untitled
+      default: true
+      content:
+        directory: ./untitled
+    - type: space
+      key: space-2
+      title: Cross-site scripting (XSS)
+      path: cross-site-scripting-xss
+      draft: true
+      content:
+        directory: ./cross-site-scripting-xss
+    - type: space
+      key: space-3
+      title: CSRF
+      path: csrf
+      draft: true
+      content:
+        directory: ./csrf
+    - type: space
+      key: space-4
+      title: XXE
+      path: xxe
+      draft: true
+      content:
+        directory: ./xxe
+    - type: space
+      key: space-5
+      title: Clickjacking
+      path: clickjacking
+      draft: true
+      content:
+        directory: ./clickjacking
