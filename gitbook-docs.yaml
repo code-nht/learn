@@ -30,3 +30,10 @@ site:
       draft: true
       content:
         directory: ./xxe
+    - type: space
+      key: space-5
+      title: Clickjacking
+      path: clickjacking
+      draft: true
+      content:
+        directory: ./clickjacking
