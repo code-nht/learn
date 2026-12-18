@@ -37,3 +37,10 @@ site:
       draft: true
       content:
         directory: ./clickjacking
+    - type: space
+      key: space-6
+      title: DOM-based vulnerabilities
+      path: dom-based-vulnerabilities
+      draft: true
+      content:
+        directory: ./dom-based-vulnerabilities
