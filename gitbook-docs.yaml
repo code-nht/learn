@@ -51,3 +51,10 @@ site:
       draft: true
       content:
         directory: ./cross-origin-resource-sharing-cors
+    - type: space
+      key: space-8
+      title: SQLI CBJS
+      path: untitled-1
+      draft: true
+      content:
+        directory: ./untitled-1
