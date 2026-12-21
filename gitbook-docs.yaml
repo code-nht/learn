@@ -37,20 +37,17 @@ site:
       key: space-6
       title: DOM-based vulnerabilities
       path: dom-based-vulnerabilities
-      draft: true
       content:
         directory: ./dom-based-vulnerabilities
     - type: space
       key: space-7
       title: Cross-origin resource sharing (CORS)
       path: cross-origin-resource-sharing-cors
-      draft: true
       content:
         directory: ./cross-origin-resource-sharing-cors
     - type: space
       key: space-8
       title: SQLI CBJS
       path: untitled-1
-      draft: true
       content:
         directory: ./untitled-1
