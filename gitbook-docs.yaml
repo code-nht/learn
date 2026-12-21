@@ -13,14 +13,12 @@ site:
       key: space-2
       title: Cross-site scripting (XSS)
       path: cross-site-scripting-xss
-      draft: true
       content:
         directory: ./cross-site-scripting-xss
     - type: space
       key: space-3
       title: CSRF
       path: csrf
-      draft: true
       content:
         directory: ./csrf
     - type: space
