@@ -120,3 +120,77 @@ Then upload file .txt with ls and cat to read content in secret.txt
 Then i got the FLAG
 
 FLAG: CBJS{so\_magic\_I\_wondeR\_what\_about\_other\_system?\_d4ffc87d}
+
+
+
+##### Level 5
+
+Reconnaissance
+
+This level only has php code, docker file, docker config not have apache config
+
+Docker file
+
+<figure><img src=".gitbook/assets/image (57).png" alt=""><figcaption></figcaption></figure>
+
+* This show that server will handle phar/p/tmll with php code
+
+PHP code
+
+<figure><img src=".gitbook/assets/image (53).png" alt="" width="563"><figcaption></figcaption></figure>
+
+
+
+* This php code show it only accept type img, but it only check content type not check name so we can bypass by edit content-type and send successfully.
+
+
+
+Process:
+
+Use burp suite repeater to edit request, edit content-type
+
+<figure><img src=".gitbook/assets/image (54).png" alt=""><figcaption></figcaption></figure>
+
+* Read all file
+
+<figure><img src=".gitbook/assets/image (55).png" alt=""><figcaption></figcaption></figure>
+
+* Read contetn of secret file and got flag
+
+FLAG: CBJS{why\_you\_check\_with\_useR\_input\_62fff6a6}
+
+
+
+Level 6
+
+Reconnaissance
+
+Docker file
+
+<figure><img src=".gitbook/assets/image (57).png" alt=""><figcaption></figcaption></figure>
+
+* This show that server will execute phar/p/tmll with php code
+
+PHP code
+
+<figure><img src=".gitbook/assets/image (58).png" alt="" width="563"><figcaption></figcaption></figure>
+
+* This code show that it has fileinfo\_mime\_type. FILEINFO\_MIME\_TYPE is a constant (flag) in PHP used with `finfo_open()` to instruct `finfo_file()` to return only the concise MIME type of a file (e.g., `image/png`, `image/jpeg`, `text/plain`), rather than a long descriptive string that includes encoding or charset information. But when i search i see that finfo (FILEINFO\_MIME\_TYPE) primarily examines the beginning of a file (magic bytes) to quickly infer its MIME type; it does not read or validate the entire file content. And this code don't have check file name function so i try chang the content of the img file, cut to the liitle enough to bypass.
+
+<figure><img src=".gitbook/assets/image (59).png" alt="" width="563"><figcaption></figcaption></figure>
+
+A little byte is png code but it also accept so i add php code to
+
+<figure><img src=".gitbook/assets/image (60).png" alt="" width="563"><figcaption></figcaption></figure>
+
+See in upload directory&#x20;
+
+<figure><img src=".gitbook/assets/image (61).png" alt="" width="563"><figcaption></figcaption></figure>
+
+And see the file secret&#x20;
+
+<figure><img src=".gitbook/assets/image (62).png" alt=""><figcaption></figcaption></figure>
+
+Then i cat this file and get FLAG
+
+FLAG: CBJS{ch3ck\_mag1c\_bite\_iz\_tragic\_f39e1667}
