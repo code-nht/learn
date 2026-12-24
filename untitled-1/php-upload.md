@@ -77,3 +77,46 @@ It prevent rename kk.gg.php but it also overlook other name file of php. I found
 
 FLAGL: CBJS{bl4ck\_list?\_9b47034f}
 
+
+
+##### Level 4
+
+Reconnaissance
+
+apache config file&#x20;
+
+<figure><img src=".gitbook/assets/image (45).png" alt="" width="546"><figcaption></figcaption></figure>
+
+<figure><img src=".gitbook/assets/image (47).png" alt="" width="563"><figcaption></figcaption></figure>
+
+* This config file show that directory root'/' is block all acesss and not allow override to default file AccessFileName .htaccess.
+
+PHP code
+
+<figure><img src=".gitbook/assets/image (48).png" alt="" width="563"><figcaption></figcaption></figure>
+
+* Prevent end file php phtml,phar.
+
+Docker file
+
+<figure><img src=".gitbook/assets/image (49).png" alt="" width="377"><figcaption></figcaption></figure>
+
+* Allow phar/p/tml handle with php code
+
+Process:&#x20;
+
+Leverage override to with to .htaccess to grant permission for other file run with php code.
+
+<figure><img src=".gitbook/assets/image (50).png" alt="" width="373"><figcaption></figcaption></figure>
+
+So create a file .htaccess add permission for .txt to support run with php code&#x20;
+
+<figure><img src=".gitbook/assets/image (51).png" alt="" width="335"><figcaption></figcaption></figure>
+
+Then upload file .txt with ls and cat to read content in secret.txt
+
+<figure><img src=".gitbook/assets/image (52).png" alt="" width="428"><figcaption></figcaption></figure>
+
+Then i got the FLAG
+
+FLAG: CBJS{so\_magic\_I\_wondeR\_what\_about\_other\_system?\_d4ffc87d}
