@@ -64,3 +64,5 @@ and web response all content of root directory
 
 <figure><img src=".gitbook/assets/image (73).png" alt=""><figcaption></figcaption></figure>
 
+FLAG : CBJS{file\_write\_lead\_to\_RCE\_so\_simple\_f6c53a15}
+
