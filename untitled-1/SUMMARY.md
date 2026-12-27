@@ -1,5 +1,6 @@
 # Table of contents
 
-* [SQLI](README.md)
+* [Injection - SQL Injection](README.md)
 * [Untrusted data](untrusted-data.md)
-* [PHP Upload](php-upload.md)
+* [File - File Upload](file-file-upload.md)
+* [File - Path Traversal](file-path-traversal.md)

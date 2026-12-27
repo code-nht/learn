@@ -1,4 +1,4 @@
-# SQLI CBJS
+# Injection - SQL Injection
 
 ##### Level1.php
 
@@ -83,11 +83,11 @@ FLAG:FORGET WRITE
 
 ##### Level 6
 
-<figure><img src=".gitbook/assets/image.png" alt="" width="563"><figcaption></figcaption></figure>
+<figure><img src=".gitbook/assets/image (1).png" alt="" width="563"><figcaption></figcaption></figure>
 
 Src code show that it will take the content of the posts table to be the src of iframe in the web.
 
-<figure><img src=".gitbook/assets/image (1).png" alt="" width="563"><figcaption></figcaption></figure>
+<figure><img src=".gitbook/assets/image (1) (1).png" alt="" width="563"><figcaption></figcaption></figure>
 
 The database show that 3 valid id with 3 link. The require we need to find secret in database. See src code level6.php can see a vulnerability appear in `SELECT content FROM posts WHERE id=$id` so to see the content of 'secret' we only need union select. Because src in iframe only take the first row so we need an invalid id in 'posts' table to take the first row null, and valid content from 'secret6'. So i change the url to : <kbd>id=(invalid:-1) union select content from secret6</kbd>
 
