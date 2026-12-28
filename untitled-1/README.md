@@ -83,23 +83,23 @@ FLAG:FORGET WRITE
 
 ##### Level 6
 
-<figure><img src=".gitbook/assets/image (1).png" alt="" width="563"><figcaption></figcaption></figure>
+<figure><img src=".gitbook/assets/image (1) (1).png" alt="" width="563"><figcaption></figcaption></figure>
 
 Src code show that it will take the content of the posts table to be the src of iframe in the web.
 
-<figure><img src=".gitbook/assets/image (1) (1).png" alt="" width="563"><figcaption></figcaption></figure>
+<figure><img src=".gitbook/assets/image (1) (1) (1).png" alt="" width="563"><figcaption></figcaption></figure>
 
 The database show that 3 valid id with 3 link. The require we need to find secret in database. See src code level6.php can see a vulnerability appear in `SELECT content FROM posts WHERE id=$id` so to see the content of 'secret' we only need union select. Because src in iframe only take the first row so we need an invalid id in 'posts' table to take the first row null, and valid content from 'secret6'. So i change the url to : <kbd>id=(invalid:-1) union select content from secret6</kbd>
 
-<figure><img src=".gitbook/assets/image (2).png" alt=""><figcaption></figcaption></figure>
+<figure><img src=".gitbook/assets/image (2) (1).png" alt=""><figcaption></figcaption></figure>
 
 The browser will response that:
 
-<figure><img src=".gitbook/assets/image (3).png" alt="" width="563"><figcaption></figcaption></figure>
+<figure><img src=".gitbook/assets/image (3) (1).png" alt="" width="563"><figcaption></figcaption></figure>
 
 But it not problem because the secret content can see in the devtools.
 
-<figure><img src=".gitbook/assets/image (4).png" alt="" width="563"><figcaption></figcaption></figure>
+<figure><img src=".gitbook/assets/image (4) (1).png" alt="" width="563"><figcaption></figcaption></figure>
 
 Flag: CBJS{FLAG6\_546df53ce68181ec59a774523bffe280}
 
@@ -107,7 +107,7 @@ Flag: CBJS{FLAG6\_546df53ce68181ec59a774523bffe280}
 
 ##### Level7.php
 
-<figure><img src=".gitbook/assets/image (6).png" alt="" width="563"><figcaption></figcaption></figure>
+<figure><img src=".gitbook/assets/image (6) (1).png" alt="" width="563"><figcaption></figcaption></figure>
 
 The src code show that the data come from advanced\_db with table users. It have prepare statement so cann't inject sqli. But other feature not prevent too.&#x20;
 

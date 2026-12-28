@@ -54,7 +54,7 @@ Reconnaissance
 
 index.php
 
-<figure><img src=".gitbook/assets/image.png" alt=""><figcaption></figcaption></figure>
+<figure><img src=".gitbook/assets/image (6).png" alt=""><figcaption></figcaption></figure>
 
 * When see the php code i see the vulner in `$album = $dir . "/" . strtolower($_POST['album']);` because i see that if album or filename contain ../ it can back to parent directory and execute code.
 
@@ -68,7 +68,7 @@ FLAG : CBJS{file\_write\_lead\_to\_RCE\_so\_simple\_f6c53a15}
 
 
 
-Level 4
+##### Level 4
 
 Reconnaissance
 
@@ -120,3 +120,66 @@ Game
 <figure><img src=".gitbook/assets/image (82).png" alt=""><figcaption></figcaption></figure>
 
 FLAG: CBJS{LFI+FileUpload=Bomb\_df151c3e}
+
+
+
+##### Level 5
+
+Reconnaissance
+
+Docker file
+
+<figure><img src=".gitbook/assets/image.png" alt=""><figcaption></figcaption></figure>
+
+* Allow user www-data  read write and execute file access.log&#x20;
+
+index.php
+
+<figure><img src=".gitbook/assets/image (1).png" alt=""><figcaption></figcaption></figure>
+
+* Also add game value to /view/ with no check ../ so it have vulner.
+* I can read file passwd but it not neccesary in this level by change url to game=../../../../etc/passwd
+* I also read the log file to understand the structure. I try change user-agent to write php code to log file. Then i user include() function in game to run this and response all file in root and content of secret file.
+
+Use game=  to force  PHP interpreter is required to scan the entire `access.log` file from beginning to end to locate the opening and closing `<?php ... ?>` tags.
+
+<figure><img src=".gitbook/assets/image (4).png" alt=""><figcaption></figcaption></figure>
+
+Find secret file name
+
+<figure><img src=".gitbook/assets/image (2).png" alt=""><figcaption></figcaption></figure>
+
+Read file secret
+
+<figure><img src=".gitbook/assets/image (3).png" alt=""><figcaption></figcaption></figure>
+
+FLAG: CBJS{Wh3n\_LFI\_M3et\_L0g\_3bc9bb7e}
+
+
+
+##### Level 6:&#x20;
+
+Reconnaissance
+
+Docker file
+
+<figure><img src=".gitbook/assets/image (83).png" alt="" width="563"><figcaption></figcaption></figure>
+
+Index.php
+
+<figure><img src=".gitbook/assets/image (84).png" alt="" width="563"><figcaption></figcaption></figure>
+
+<figure><img src=".gitbook/assets/image (85).png" alt="" width="563"><figcaption></figcaption></figure>
+
+* It has function to unzip file zip and connect direct to `/var/www/html/upload/' . bin2hex(random_bytes(16)`&#x20;
+* So we can edit entry name of zip file with python code in window
+
+<figure><img src=".gitbook/assets/image (86).png" alt="" width="546"><figcaption></figcaption></figure>
+
+* Then upload the server will unzip and run php code because the php file is now write in var/www/html.
+* After upload we can get the file secret  name, and again step we can get content of secret file and get flag
+*
+
+    <figure><img src=".gitbook/assets/image (87).png" alt=""><figcaption></figcaption></figure>
+
+FLAG: CBJS{extraction\_is\_very\_dangerous\_6a249f90}
