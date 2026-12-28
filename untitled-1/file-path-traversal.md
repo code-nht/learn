@@ -66,3 +66,57 @@ and web response all content of root directory
 
 FLAG : CBJS{file\_write\_lead\_to\_RCE\_so\_simple\_f6c53a15}
 
+
+
+Level 4
+
+Reconnaissance
+
+apache config file
+
+<figure><img src=".gitbook/assets/image (74).png" alt=""><figcaption></figcaption></figure>
+
+* I can see file php cann't execute to run malicious.&#x20;
+
+Register&#x20;
+
+<figure><img src=".gitbook/assets/image (75).png" alt=""><figcaption></figcaption></figure>
+
+* Prevent use ../../ for name to bypass
+
+Profile
+
+<figure><img src=".gitbook/assets/image (76).png" alt=""><figcaption></figcaption></figure>
+
+* Change all file upload to avatar.jpg.
+
+Game
+
+<figure><img src=".gitbook/assets/image (77).png" alt=""><figcaption></figcaption></figure>
+
+* Default game value = fatty-bird
+
+<figure><img src=".gitbook/assets/image (78).png" alt=""><figcaption></figcaption></figure>
+
+* Then open view directory and take the file game.
+
+<figure><img src=".gitbook/assets/image (79).png" alt=""><figcaption></figcaption></figure>
+
+* But the game value can change in url so that it appear a vulnerability when change the value to&#x20;
+
+<figure><img src=".gitbook/assets/image (80).png" alt=""><figcaption></figcaption></figure>
+
+* With avatar.jpg is a php file to read all file of root directory.
+* It can execute php code  cuz it is request from /var/www/html/game.php. Inside game.php, PHP executes the command:
+
+&#x20;`include './views/../upload/dd/avatar.jpg';`
+
+* At this point, PHP automatically reads the file avatar.jpg and executes the code.
+
+<figure><img src=".gitbook/assets/image (81).png" alt=""><figcaption></figcaption></figure>
+
+* Similar to reading a secret file
+
+<figure><img src=".gitbook/assets/image (82).png" alt=""><figcaption></figcaption></figure>
+
+FLAG: CBJS{LFI+FileUpload=Bomb\_df151c3e}
