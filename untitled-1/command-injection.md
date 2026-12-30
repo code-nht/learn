@@ -1,5 +1,67 @@
 # Command Injection
 
+#### Command injection
+
+##### Level 1
+
+<figure><img src=".gitbook/assets/image (98).png" alt=""><figcaption></figcaption></figure>
+
+Connect direct to command so i can connect long with that command by `; cd /;ls;cat hqmrxrnozk_secret.txt`&#x20;
+
+<figure><img src=".gitbook/assets/image (99).png" alt="" width="552"><figcaption></figcaption></figure>
+
+FLAG:&#x20;
+
+```
+CBJS{Basic_Command_Injection_4bad1bb9}
+```
+
+
+
+##### Level 2
+
+<figure><img src=".gitbook/assets/image (100).png" alt="" width="563"><figcaption></figcaption></figure>
+
+* It onli block ; but in command has a lot other way to run multiple command. I use || and can bypass to get flag
+
+<figure><img src=".gitbook/assets/image (101).png" alt=""><figcaption></figcaption></figure>
+
+FLAG:&#x20;
+
+```
+CBJS{Command_Injection_Dont_need_semicolon_6eedc9d9}
+```
+
+##### Level 3
+
+<figure><img src=".gitbook/assets/image (103).png" alt="" width="563"><figcaption></figcaption></figure>
+
+* This lab block ; & | but i can bypass by (\` \`) or IFS
+
+\`\`
+
+<figure><img src=".gitbook/assets/image (104).png" alt="" width="539"><figcaption></figcaption></figure>
+
+IFS
+
+<figure><img src=".gitbook/assets/image (102).png" alt=""><figcaption></figcaption></figure>
+
+FLAG:&#x20;
+
+```
+CBJS{Not_only_\;&|_but_there_are_mor_02c560d9}
+```
+
+
+
+
+
+
+
+
+
+
+
 #### 4in1
 
 ##### Level 1:
